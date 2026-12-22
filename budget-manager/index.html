@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Manager</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+<div class="layout">
+<main>
+  <button type="button" id="theme">☀️</button>
+  <label>Country <select id="country"></select></label>
+  <h1>My Budget</h1>
+  <p>Balance: <strong id="balance"></strong></p>
+  <div class="months">
+    <button type="button" id="prev">‹ Previous</button><strong id="month"></strong><button type="button" id="next">Next ›</button>
+  </div>
+
+  <h2>Add or edit a transaction</h2>
+  <form id="form">
+    <label>Description <input id="desc" required></label>
+    <label>Amount (<span class="symbol"></span>) <input id="amount" type="number" min="0.01" step="0.01" required></label>
+    <label>Type <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+    <label>Category <select id="category"></select></label>
+    <label>Date <input id="date" type="date" required></label>
+    <label>Repeat <select id="repeat"><option value="">Just once</option><option value="monthly">Every month</option></select></label>
+    <button id="save">Add</button>
+    <button type="button" id="cancel" hidden>Cancel edit</button>
+  </form>
+
+  <h2>Monthly limits</h2>
+  <label>Total monthly cap (<span class="symbol"></span>) <input id="cap" type="number" min="0" step="0.01"></label>
+  <p id="capStatus"></p>
+  <ul id="limits"></ul>
+
+  <h2>Summary</h2><div id="summary" class="summary"></div>
+  <h2>Where your money goes</h2><div id="chart" class="panel"></div>
+  <h2>Six-month spending trend</h2><div id="trend" class="panel trend"></div>
+  <h2>Budget guide</h2><ul id="guide"></ul>
+
+  <h2>Savings goals</h2>
+  <form id="goalForm">
+    <label>Goal <input id="goalName" placeholder="Holiday" required></label>
+    <label>Target <input id="goalTarget" type="number" min="1" step="0.01" required></label>
+    <button>Add goal</button>
+  </form>
+  <ul id="goals"></ul>
+
+  <h2>Repeating entries</h2><ul id="recurring"></ul>
+
+  <h2>Transactions</h2>
+  <label>Search <input id="search" type="search" placeholder="Name or category"></label>
+  <ul id="list"></ul>
+
+  <h2>Backup</h2>
+  <button type="button" id="export" class="small">Download backup</button>
+  <label>Restore from backup <input id="import" type="file" accept=".json"></label>
+</main>
+
+<aside class="panel">
+  <h2>Currency rates</h2>
+  <label>Amount <input id="fxAmount" type="number" min="0" value="1"></label>
+  <label>From <select id="fxFrom"></select></label>
+  <label>To <select id="fxTo"></select></label>
+  <p><strong id="fxResult"></strong></p>
+  <ul id="fxTable"></ul>
+  <p><small id="fxNote">Loading rates…</small></p>
+  <p><small><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></small></p>
+</aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
